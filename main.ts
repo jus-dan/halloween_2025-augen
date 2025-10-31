@@ -3,17 +3,17 @@ let Modus = 0
 basic.showIcon(IconNames.Skull)
 basic.forever(function () {
     if (Modus == 1) {
-        Kette.setColorChain(0, 0, 255)
+        Kette.setColorChain(0, 255, 0)
         basic.pause(30)
         Kette.setColorChain(0, 0, 0)
         basic.pause(30)
     } else {
-        for (let Index = 0; Index <= 150; Index++) {
-            Kette.setColorChain(Index, 0, 0)
+        for (let Index = 0; Index <= 50; Index++) {
+            Kette.setColorChain(3 * Index, 0, 0)
             basic.pause(10)
         }
-        for (let Index = 0; Index <= 150; Index++) {
-            Kette.setColorChain(150 - Index, 0, 0)
+        for (let Index = 0; Index <= 50; Index++) {
+            Kette.setColorChain(150 - 3 * Index, 0, 0)
             basic.pause(10)
         }
     }
@@ -24,6 +24,7 @@ basic.forever(function () {
         Modus = 0
     } else {
         Modus = 1
+        basic.pause(5000)
     }
     basic.pause(100)
 })
